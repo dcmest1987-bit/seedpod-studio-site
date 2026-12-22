@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seedpod Studio</title>
+<meta name="description" content="Seedpod Studio builds polished video shows for Colorado Springs experts: planned, filmed, edited and published for you every month.">
+<meta property="og:title" content="Seedpod Studio · Your own show, found by the right people">
+<meta property="og:description" content="Polished video shows for Colorado Springs experts, filmed and published for you every month.">
+<meta property="og:image" content="https://seedpodstudio.com/og.png">
+<meta property="og:url" content="https://seedpodstudio.com/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://seedpodstudio.com/">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=Montserrat:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--green:#1F4D28;--green2:#173A1E;--cream:#F4EFE4;--paper:#FBF8F2;--ink:#1F1E1E;--mustard:#C9A227;--line:rgba(31,30,30,.16);color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Fraunces,Georgia,serif;font-weight:300;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-weight:300;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(38px,5.4vw,60px)}
+h2{font-size:clamp(30px,3.8vw,44px)}
+h3{font-size:24px;font-weight:400}
+.sans{font-family:Montserrat,Arial,sans-serif;font-weight:500}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(56px,8vw,112px) max(5vw,20px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border:1px solid currentColor;font:500 14px/1 Montserrat,Arial,sans-serif;letter-spacing:.04em;text-decoration:none;transition:background .2s,color .2s}
+.btn.fill{background:var(--mustard);border-color:var(--mustard);color:var(--ink)}
+.btn:hover{background:var(--cream);color:var(--ink)}
+.btn:focus-visible,a:focus-visible{outline:2px solid var(--mustard);outline-offset:3px}
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--green);color:var(--cream);display:flex;align-items:center;gap:20px;padding:12px max(5vw,20px);border-bottom:1px solid rgba(244,239,228,.12)}
+nav img{height:30px;display:block}
+nav .links{display:flex;gap:22px;margin-left:auto;font:500 14px Montserrat,Arial,sans-serif}
+nav .links a{text-decoration:none;opacity:.9}
+nav .btn{min-height:40px;padding:0 16px}
+/* hero */
+.hero{background:var(--green);color:var(--cream);padding-bottom:0}
+.hero .wrap{display:grid;gap:40px}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:end}
+.hero p.lede{font-size:19px;max-width:34em;margin:0;opacity:.92}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.kicker{font:500 14px Montserrat,Arial,sans-serif;color:var(--mustard);margin-bottom:18px}
+/* studio frame picture */
+.frame{position:relative;aspect-ratio:16/9;max-height:62vh;width:100%;margin:0 auto -1px;background:#1b211d;overflow:hidden;border:1px solid rgba(244,239,228,.18);border-bottom:0}
+.frame.photo{aspect-ratio:2.4/1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1fr);gap:8px;background:var(--green);border:0}
+.frame.photo picture{position:relative;display:block;overflow:hidden}
+.frame.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.lt{position:absolute;left:4%;bottom:9%;margin:0;background:var(--cream);color:var(--ink);padding:10px 16px 9px;border-left:3px solid var(--mustard);max-width:60%}
+.lt b{display:block;font-weight:400;font-size:clamp(14px,1.8vw,22px);line-height:1.2}
+.lt span{font:500 clamp(10px,1vw,12px) Montserrat,Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* why */
+.why{background:var(--cream)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:44px}
+.grid3 p{margin:10px 0 0}
+.why .item{border-top:1px solid var(--line);padding-top:22px}
+.src{font:400 13px/1.5 Montserrat,Arial,sans-serif;opacity:.7;margin-top:36px}
+/* difference */
+.diff .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,88px);align-items:start}
+.specs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line)}
+.spec{padding:20px 18px 20px 0;border-bottom:1px solid var(--line)}
+.spec:nth-child(odd){border-right:1px solid var(--line)}
+.spec:nth-child(even){padding-left:18px}
+.spec b{display:block;font-weight:400;font-size:19px}
+.spec span{font-size:15px;opacity:.85}
+/* steps */
+.steps{background:var(--green);color:var(--cream)}
+.steps ol{list-style:none;padding:0;margin:44px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.steps li{border-top:1px solid rgba(244,239,228,.25);padding-top:20px}
+.steps li .t{font:500 13px Montserrat,Arial,sans-serif;color:var(--mustard)}
+.steps li h3{margin:8px 0 8px}
+.steps li p{margin:0;font-size:16px;opacity:.9}
+/* packages */
+.pk .head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:end}
+.pk .head p{margin:0;max-width:30em}
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:44px;border:1px solid var(--line)}
+.tier{padding:30px 28px 32px;border-left:1px solid var(--line);display:flex;flex-direction:column;background:var(--paper)}
+.tier:first-child{border-left:0}
+.tier.lead{background:var(--cream)}
+.tier .tag{font:500 12px Montserrat,Arial,sans-serif;color:var(--green);min-height:16px}
+.tier h3{margin-top:6px}
+.price{font-size:46px;line-height:1;margin-top:18px;white-space:nowrap}
+.price small{font:500 14px Montserrat,Arial,sans-serif;margin-left:4px}
+.reg{font-size:15px;margin-top:6px;opacity:.8}
+.tier ul{list-style:none;padding:0;margin:20px 0 26px;flex:1}
+.tier li{padding:7px 0 7px 22px;position:relative;border-top:1px solid var(--line);font-size:16px}
+.tier li::before{content:"";position:absolute;left:2px;top:16px;width:8px;height:8px;border-radius:50%;background:var(--mustard)}
+.tier .btn{color:var(--green)}
+.terms{font-size:15px;margin-top:22px;opacity:.85;max-width:52em}
+/* story */
+.story{background:var(--cream)}
+.story .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,88px);align-items:center}
+.story img{width:100%;max-width:340px;display:block;margin:0 auto}
+.story p{margin:14px 0 0}
+.story em{font-style:italic}
+/* about + contact */
+.about .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(32px,6vw,88px);align-items:center}
+.about img{width:100%;max-width:420px;height:auto;display:block;margin-left:auto}
+.about p{margin:16px 0 0}
+.contact{background:var(--green);color:var(--cream);text-align:center}
+.contact .wrap{max-width:720px}
+.contact p{opacity:.92;margin:16px auto 0}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:34px;text-align:left}
+.card{border:1px solid rgba(244,239,228,.3);padding:18px 20px;text-decoration:none;display:block}
+.card span{display:block;font:500 12px Montserrat,Arial,sans-serif;color:var(--mustard)}
+.card b{font-weight:400;font-size:21px;overflow-wrap:anywhere}
+.card:hover{background:var(--green2)}
+footer{background:var(--green2);color:var(--cream);padding:28px max(5vw,20px);font:400 13px/1.6 Montserrat,Arial,sans-serif;display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}
+footer img{height:24px;display:block}
+footer a{text-decoration:none;opacity:.85}
+@media(max-width:900px){
+ .hero .top,.diff .wrap,.story .wrap,.about .wrap{grid-template-columns:minmax(0,1fr)}
+ .about img{margin:0}
+ .grid3,.tiers{grid-template-columns:minmax(0,1fr)}
+ .tier{border-left:0;border-top:1px solid var(--line)}.tier:first-child{border-top:0}
+ .steps ol{grid-template-columns:repeat(2,minmax(0,1fr))}
+ nav .links{display:none}nav .btn{margin-left:auto}
+}
+@media(max-width:600px){
+ .frame.photo{aspect-ratio:3/2;gap:5px}
+ body{font-size:16px}
+ .steps ol,.specs,.cards{grid-template-columns:minmax(0,1fr)}
+ .spec:nth-child(odd){border-right:0}.spec:nth-child(even){padding-left:0}
+ .lt{padding:4px 8px;bottom:5%;left:3%}.lt span{display:none}.lt b{font-size:12px}
+ nav img{height:24px}
+}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <a href="#top" aria-label="Seedpod Studio home"><img src="logo-cream.svg" alt="Seedpod Studio"></a>
+  <div class="links"><a href="#how">How it works</a><a href="#shows">Shows</a><a href="#about">About</a></div>
+  <a class="btn fill" href="#contact">Book a free call</a>
+</nav>
+
+<header class="band hero" id="top">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <div class="kicker">Video shows for local experts · Colorado Springs</div>
+        <h1>Your own show. Found by the right people.</h1>
+      </div>
+      <div>
+        <p class="lede">Your next clients are asking YouTube and Google’s AI who to hire and what it costs. I build you a polished show that answers them in your voice, and I handle everything from the plan to the channel. You just sit down and talk.</p>
+        <div class="cta"><a class="btn fill" href="#contact">Book a free call</a><a class="btn" href="#shows">See the shows</a></div>
+      </div>
+    </div>
+
+    <figure class="frame photo">
+      <picture>
+        <source media="(max-width:600px)" srcset="hero-john-b-3x4.jpg" width="645" height="860">
+        <img src="hero-john-b.jpg" width="1032" height="860" fetchpriority="high" alt="John Massey in profile, raising a hand as he talks">
+      </picture>
+      <picture>
+        <source media="(max-width:600px)" srcset="hero-john-a-3x4.jpg" width="645" height="860">
+        <img src="hero-john-a.jpg" width="1032" height="860" fetchpriority="high" alt="John Massey of Day by Day Renewal on a green couch in a warm, window-lit living room, talking with his hands">
+      </picture>
+      <figcaption class="lt"><b>John Massey</b><span>Day by Day Renewal · Recovery coach</span></figcaption>
+    </figure>
+  </div>
+</header>
+
+<section class="band why" aria-labelledby="why-h">
+  <div class="wrap">
+    <h2 id="why-h">A show does what a website can’t.</h2>
+    <div class="grid3">
+      <div class="item"><h3>Get found</h3><p>In Google’s AI answers, YouTube is the most-cited source on the web, and about 94% of those citations go to full-length videos, not Shorts.</p></div>
+      <div class="item"><h3>Earn trust</h3><p>Fifteen minutes with you does what fifteen seconds can’t. Send an episode before every appointment and walk in already known.</p></div>
+      <div class="item"><h3>Be everywhere</h3><p>Every episode becomes clips for Instagram, TikTok, Facebook and Shorts, plus an audio podcast.</p></div>
+    </div>
+    <p class="src">Citation data: Profound (US, Aug–Oct 2026) and OtterlyAI (2026).</p>
+  </div>
+</section>
+
+<section class="band diff" aria-labelledby="diff-h">
+  <div class="wrap">
+    <div>
+      <div class="kicker" style="color:var(--green)">The difference</div>
+      <h2 id="diff-h">Cinematic, not webcam.</h2>
+      <p>I film weddings and homes for a living, and your show gets the same care. You’ll look and sound like the expert you are, and every episode is polished before it goes out.</p>
+    </div>
+    <div class="specs">
+      <div class="spec"><b>You look your best</b><span>Flattering light, set up before you sit down</span></div>
+      <div class="spec"><b>Polished episodes</b><span>Edited by hand and ready to post</span></div>
+      <div class="spec"><b>Your channel, built</b><span>Branding, thumbnails, chapters, playlists</span></div>
+      <div class="spec"><b>One session a month</b><span>A month of episodes in about two hours</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band steps" id="how" aria-labelledby="how-h">
+  <div class="wrap">
+    <h2 id="how-h">How it works</h2>
+    <ol>
+      <li><div class="t">First</div><h3>Call and plan</h3><p>We talk through your goals, then map your first season of topics around what your clients actually ask.</p></li>
+      <li><div class="t">Once a month</div><h3>Sit down and talk</h3><p>I set up at your office or home, or you come to my home studio. About two hours records the month.</p></li>
+      <li><div class="t">Within the week</div><h3>I edit and publish</h3><p>Episodes, thumbnails, chapters and clips, posted to your channel on a set schedule.</p></li>
+      <li><div class="t">Every week after</div><h3>Your show grows</h3><p>Each episode keeps working in search long after it airs. You send links instead of pitches.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band pk" id="shows" aria-labelledby="shows-h">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="shows-h">Three ways to have a show</h2>
+      <p>Founding memberships lock today’s rate for 12 months and include your channel launch. Founding pricing ends December 31.</p>
+    </div>
+    <div class="tiers">
+      <article class="tier">
+        <div class="tag"></div><h3>Essential Show</h3>
+        <div class="price">$1,050<small>/ mo</small></div><div class="reg">Regular <s>$1,250</s></div>
+        <ul><li>2 episodes a month</li><li>8 clips and shorts</li><li>You bring the topics</li><li>Posted to your YouTube with thumbnails</li></ul>
+        <a class="btn" href="#contact">Ask about Essential</a>
+      </article>
+      <article class="tier lead">
+        <div class="tag">Most popular</div><h3>Signature Show</h3>
+        <div class="price">$2,400<small>/ mo</small></div><div class="reg">Regular <s>$2,750</s></div>
+        <ul><li>A weekly show: 4 episodes a month</li><li>16 clips posted to 4 platforms</li><li>I plan topics, outline and run the teleprompter</li><li>Channel and podcast feed run for you</li></ul>
+        <a class="btn fill" href="#contact">Ask about Signature</a>
+      </article>
+      <article class="tier">
+        <div class="tag"></div><h3>Full Service Show</h3>
+        <div class="price">$3,500<small>/ mo</small></div><div class="reg">Regular <s>$4,000</s></div>
+        <ul><li>Everything in Signature</li><li>24 clips and shorts</li><li>Guest episodes: you invite, I prep them</li><li>Newsletter, web post and monthly report</li></ul>
+        <a class="btn" href="#contact">Ask about Full Service</a>
+      </article>
+    </div>
+    <p class="terms">6-month minimum, then month-to-month with 30 days’ notice, because search-driven shows take about three months to build. I deliver episodes on a set schedule; views and leads aren’t guaranteed.</p>
+  </div>
+</section>
+
+<section class="band story" aria-labelledby="story-h">
+  <div class="wrap">
+    <img src="icon.svg" alt="The Seedpod mark: a mustard seed cracking open as a sprout pushes through">
+    <div>
+      <div class="kicker" style="color:var(--green)">Why “Seedpod”</div>
+      <h2 id="story-h">Small seeds, planted well, grow.</h2>
+      <p>A seedpod holds and protects seeds until they’re ready to go out into the world. That’s what Seedpod does with your message: we shape it together, then send it out.</p>
+      <p>The word <em>broadcast</em> first meant scattering seed by hand across a field. Every episode is a handful of seed. Planted every month, it becomes a body of work that keeps bringing the right people to you.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band about" id="about" aria-labelledby="about-h">
+  <div class="wrap">
+    <div>
+    <h2 id="about-h">Hi, I’m David.</h2>
+    <p>I’m a Colorado Springs photographer and filmmaker. I’ve spent years telling stories at weddings and in homes through <a href="https://davidmasseyphoto.com">David Massey Photography</a>, and I produce my own show, DadPod, every month.</p>
+    <p>Seedpod Studio brings that same eye to local experts: agents, lenders, advisors, designers, coaches and anyone whose clients need to trust them before they call. I keep it small on purpose so every show gets my full attention.</p>
+    </div>
+    <img src="david.jpg" width="840" height="929" loading="lazy" alt="David Massey smiling, seated in front of a studio backdrop">
+  </div>
+</section>
+
+<section class="band contact" id="contact" aria-labelledby="contact-h">
+  <div class="wrap">
+    <h2 id="contact-h">Let’s plan your show.</h2>
+    <p>Text or call to book a free 20-minute call. We’ll pick the best place to film (your office, your home or my home studio), and you’ll leave with a few episode ideas, even if you don’t sign up.</p>
+    <div class="cards">
+      <a class="card" href="sms:+17195103675"><span>Call or text</span><b>(719) 510-3675</b></a>
+      <a class="card" href="mailto:hello@seedpodstudio.com?subject=Free%20call"><span>Email</span><b>hello@seedpodstudio.com</b></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <img src="logo-cream.svg" alt="Seedpod Studio">
+  <div>Colorado Springs, Colorado · <a href="https://www.youtube.com/@SeedpodStudio">YouTube</a> · © <span id="yr">2026</span> Seedpod Studio</div>
+</footer>
+
+<script>{const y=document.getElementById('yr');if(y)y.textContent=new Date().getFullYear();}</script>
+</body>
+</html>
